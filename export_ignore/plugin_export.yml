@@ -4,7 +4,7 @@ exports:
     export_name: "script-dock{{version=script_dock}}"
     export_folder: "addons/script_dock"
     source: "res://addons/script_dock"
-exported_require: ["brohd11/godot-gdscript-lsp@v0.3.0"]
+exported_require: ["brohd11/godot-gdscript-lsp/release@v0.4.4"]
 options:
   use_tag_in_cfg: true
   include_import: true

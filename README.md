@@ -28,7 +28,7 @@ The second panel is a script outline in the form of a tree. It maps every class,
 its type. It will turn items red when they have a condition that may not be ideal. Currently this is only no static type.
 There is a correction button that can insert the inffered type for you. You can have the outline follow your cursor with an editor setting.
 
-This uses a custom parser that can also make use of an implementation of Tree-sitter. [tree-sitter-gd](https://github.com/brohd11/godot-tree-sitter-gd)
+This uses a custom parser that can also make use of an implementation of a gdextension parser. [gdsript-lsp](https://github.com/brohd11/godot-gdscript-lsp)
 This is **not** required. It simply offloads alot of the slow parsing into C++. Most of it is async anyway and I find it
 acceptable without it personally.
 
