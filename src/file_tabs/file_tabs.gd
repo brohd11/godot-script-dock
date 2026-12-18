@@ -57,7 +57,8 @@ var _title_mode:TitleMode = TitleMode.BASE_ICONS
 func get_dock_data() -> Dictionary:
 	_update_tabs_data()
 	var data = {}
-	data[Keys.CURRENT_TAB] = tab_bar_container.get_tab_bar().current_tab
+	if is_instance_valid(tab_bar_container):
+		data[Keys.CURRENT_TAB] = tab_bar_container.get_tab_bar().current_tab
 	return data
 
 func set_dock_data(data:Dictionary) -> void:
@@ -330,29 +331,30 @@ func update_tabs_data():
 
 func _update_tabs_data():
 	var data = {}
-	for i in range(tab_bar_container.get_tab_count()):
-		var tab_meta = {}
-		var control = tab_bar_container.get_tab_control(i)
-		var title = _get_tab_title(i)
-		tab_meta[Keys.TAB_TITLE] = title
-		var icon = tab_bar_container.get_tab_meta_value(i, Keys.TAB_ICON)
-		if icon != null:
-			tab_meta[Keys.TAB_ICON] = icon
-		
-		if control in base_tabs:
-			tab_meta[Keys.BASE_TAB] = true
-		
-		if control is ScriptList:
-			tab_meta[Keys.TAB_TYPE] = TabType.LIST
-		elif control is ScriptTree:
-			tab_meta[Keys.TAB_TYPE] = TabType.TREE
-		elif control is ScriptCollection:
-			tab_meta[Keys.TAB_TYPE] = TabType.COLLECTION
-		
-		if control.has_method(&"get_tab_data"):
-			tab_meta[Keys.TAB_DATA] = control.get_tab_data()
-		
-		data[i] = tab_meta
+	if is_instance_valid(tab_bar_container):
+		for i in range(tab_bar_container.get_tab_count()):
+			var tab_meta = {}
+			var control = tab_bar_container.get_tab_control(i)
+			var title = _get_tab_title(i)
+			tab_meta[Keys.TAB_TITLE] = title
+			var icon = tab_bar_container.get_tab_meta_value(i, Keys.TAB_ICON)
+			if icon != null:
+				tab_meta[Keys.TAB_ICON] = icon
+			
+			if control in base_tabs:
+				tab_meta[Keys.BASE_TAB] = true
+			
+			if control is ScriptList:
+				tab_meta[Keys.TAB_TYPE] = TabType.LIST
+			elif control is ScriptTree:
+				tab_meta[Keys.TAB_TYPE] = TabType.TREE
+			elif control is ScriptCollection:
+				tab_meta[Keys.TAB_TYPE] = TabType.COLLECTION
+			
+			if control.has_method(&"get_tab_data"):
+				tab_meta[Keys.TAB_DATA] = control.get_tab_data()
+			
+			data[i] = tab_meta
 	
 	DirAccess.make_dir_recursive_absolute(Keys.CONTAINER_TABS_PATH.get_base_dir())
 	UFile.write_to_json(data, Keys.CONTAINER_TABS_PATH)
