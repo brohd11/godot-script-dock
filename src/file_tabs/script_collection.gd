@@ -242,7 +242,8 @@ func _name_collection_form(title:String, field:String) -> String:
 	if Form.was_cancelled(result) or (result is String and result.is_empty()):
 		return ""
 	
-	var new_name = result.get(field, "")
+	var data = result.payload
+	var new_name = data.get(field, "")
 	new_name = new_name.trim_prefix("/").trim_suffix("/")
 	var man = _get_col_manager()
 	if new_name in man.collections.keys():

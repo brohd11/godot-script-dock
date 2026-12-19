@@ -1,10 +1,30 @@
 # Script Dock
 Godot plugin that adds a dock to replace the left sidebar of the script editor.
 
-Compatible with 4.4+, but the old theme does not really look great to be honest.
+Compatible with 4.4+, but the old theme has some inconsistencies, I recommend using the modern theme.
 I recommend 4.6+, and the Script Outline's optional dependency requires 4.5+. See below.
 
-The current panels it has:
+![script dock example](./export_ignore/readme/script-dock.png)
+
+## Quick Start
+
+Use the "Triple Bar" button to see options for each section. On "Files", you can add collections and trees.
+Right click on a tab to access options for the tab, including renaming and loading saved collections.
+
+### Install
+This plugin uses external dependencies packaged with [GDPackage](https://github.com/brohd11/godot-gdpackage),
+download the latest package from releases, it includes the required dependencies listed in [plugin.cfg](./plugin.cfg)
+
+You can also use [gdaddon](https://github.com/brohd11/gdaddon) to manage the addon.
+It is a TUI package/repo manager that can install and update addons for you.
+
+```sh
+gdaddon install brohd11/godot-script-dock/release
+```
+
+## Features
+
+The current panels:
 
 ### Script Tab Container
 The first tab is a copy of the standard script list. The original one is hidden and used as a 
@@ -61,12 +81,3 @@ script_dock.call_on_ready(script_dock.add_section.bind(&"YourID", your_control))
 ```
 
 
-## Install
-This plugin uses external dependencies packaged with [GDPackage]
-(https://github.com/brohd11/godot-gdpackage), download the latest package
- from releases, it includes the required dependencies.
-
-You can also use [gdaddon](https://github.com/brohd11/gdaddon) to manage the
- addon. It is a TUI package/repo manager that can install and update addons for
-  you.
-`curl -fsSL https://raw.githubusercontent.com/brohd11/gdaddon/main/install.sh | sh`
