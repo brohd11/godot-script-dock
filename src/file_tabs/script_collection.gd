@@ -390,7 +390,8 @@ func _remove_item(idx:int):
 	var metadata = item_list.get_item_metadata(idx)
 	var uid = metadata.get(Keys.UID)
 	current_collection.remove_file(uid)
-	item_list.remove_item(idx)
+	_try_save_collection()
+	_build_list()
 
 #endregion
 
