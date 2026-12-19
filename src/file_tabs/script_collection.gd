@@ -336,9 +336,10 @@ func _custom_right_click():
 	var path = get_item_path(idx)
 	
 	var valid:UtilsRemote.FSSmallPopup.FileStatus = UtilsRemote.FSSmallPopup.right_click(options, path)
-	if valid == UtilsRemote.FSSmallPopup.FileStatus.VALID:
-		options.add_separator()
-		options.add_option("Remove", _remove_item.bind(item_list.get_selected_items()[0]), ["Close"])
+	
+	# if valid == UtilsRemote.FSSmallPopup.FileStatus.VALID: # add remove to all items so collection can be cleared/
+	options.add_separator()
+	options.add_option("Remove", _remove_item.bind(item_list.get_selected_items()[0]), ["Close"])
 	
 	ScriptDock.get_right_click_handler().display_popup(options)
 
