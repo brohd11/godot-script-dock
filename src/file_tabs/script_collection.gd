@@ -134,7 +134,8 @@ func _build_list():
 		item_list.set_item_metadata(idx, data)
 		item_list.set_item_tooltip(idx, path)
 		
-		git_icon_overlay.set_item_fg_color(idx, path)
+		if is_instance_valid(git_icon_overlay):
+			git_icon_overlay.set_item_fg_color(idx, path)
 	
 	if selected_idx > -1:
 		item_list.select(selected_idx)
